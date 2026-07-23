@@ -1,0 +1,31 @@
+1 CREDENCIALES DE ACCESO DE PRUEBA
+--------------------------------------------------------------------
+Una vez importados ambos SQL (antes el bd_tienda_coleccionables y luego el datos_prueba_iniciale), puedes acceder con las siguientes cuentas:
+
+[ PERFIL ADMINISTRADOR ] (Módulo Admin)
+- Correo: admin@tienda.com
+- Contraseña: admin123
+
+[ PERFIL EMPLEADO ] (Módulo empleado)
+- Correo: empleado@tienda.com
+- Contraseña: admin123
+
+[ PERFIL CLIENTE ] (Tienda Pública)
+- Correo: cliente@mail.com
+- Contraseña: cliente123
+
+
+
+
+--------------------------------------------------------------------
+2 URLs DE ACCESO AL SISTEMA
+--------------------------------------------------------------------
+Dependiendo de a qué módulo desees entrar, abre tu navegador e ingresa a:
+
+- PANEL ADMINISTRATIVO (Empleados/Admin): 
+  http://localhost/Gestaurum_tienda_coleccionables/admin/login.html
+
+- TIENDA PÚBLICA (Clientes): 
+  http://localhost/Gestaurum_tienda_coleccionables/public/login.html
+
+--------------------------------------------------------------------

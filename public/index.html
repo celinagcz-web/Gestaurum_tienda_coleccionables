@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GESTAURUM — Sistema de Gestión de Coleccionables</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        :root {
+            --petrol: #1A3A4A;
+            --gold: #C5A55A;
+            --gold-light: #e8d5a3;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar-custom {
+            background: var(--petrol) !important;
+            padding: 12px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+        }
+        .navbar-custom .navbar-brand {
+            color: var(--gold) !important;
+            font-weight: bold;
+            font-size: 24px;
+        }
+        .navbar-custom .navbar-brand i {
+            color: var(--gold);
+        }
+        .navbar-custom .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+        }
+        .navbar-custom .nav-link:hover {
+            color: var(--gold) !important;
+        }
+        .navbar-custom .dropdown-menu {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border: none;
+        }
+        .navbar-custom .dropdown-item {
+            color: #333;
+        }
+        .navbar-custom .dropdown-item:hover {
+            background: var(--gold-light);
+            color: var(--petrol);
+        }
+        .btn-dorado {
+            background: var(--gold);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 20px;
+            transition: 0.3s;
+        }
+        .btn-dorado:hover {
+            background: #b3944a;
+            color: white;
+            transform: translateY(-2px);
+        }
+        .btn-contorno-dorado {
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            background: transparent;
+            border-radius: 8px;
+            padding: 8px 20px;
+            transition: 0.3s;
+        }
+        .btn-contorno-dorado:hover {
+            background: var(--gold);
+            color: white;
+        }
+        .etiqueta-carrito {
+            background: var(--gold);
+            color: white;
+            border-radius: 50%;
+            padding: 2px 8px;
+            font-size: 11px;
+            margin-left: 5px;
+        }
+
+        /* ===== PRODUCT CARDS ===== */
+        .tarjeta-producto {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            transition: 0.3s;
+            height: 100%;
+            border: 1px solid #eee;
+            display: flex;
+            flex-direction: column;
+        }
+        .tarjeta-producto:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        .tarjeta-producto img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #eee;
+        }
+        .tarjeta-producto .cuerpo-tarjeta {
+            padding: 15px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .tarjeta-producto .titulo-tarjeta {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--petrol);
+        }
+        .tarjeta-producto .precio-tarjeta {
+            color: var(--gold);
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .tarjeta-producto .stock {
+            font-size: 13px;
+        }
+        .tarjeta-producto .btn-dorado {
+            margin-top: auto;
+        }
+
+        /* ===== SECCIONES ===== */
+        .seccion {
+            display: none;
+        }
+        .seccion.active {
+            display: block;
+        }
+
+        .modulo-tarjeta {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        @media print {
+            body * { visibility: hidden; }
+            #modalFactura .modal-content, #modalFactura .modal-content * { visibility: visible; }
+            #modalFactura .modal-content { position: absolute; left: 0; top: 0; width: 100%; border: none; box-shadow: none; }
+            .modal-footer, .btn-close { display: none !important; }
+        }
+
+        /* ===== TABLAS ===== */
+        .table thead {
+            background: var(--petrol);
+            color: white;
+        }
+        .table thead th {
+            color: white;
+            border-bottom: none;
+        }
+
+        /* ===== MODALES ===== */
+        .modal-header {
+            background: var(--petrol);
+            color: white;
+        }
+        .modal-header .btn-close {
+            filter: invert(1);
+        }
+        .modal-footer .btn-dorado {
+            padding: 10px 30px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--petrol);
+            color: rgba(255,255,255,0.7);
+            padding: 20px 0;
+            margin-top: auto;
+            text-align: center;
+        }
+        .footer a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .navbar-custom .navbar-brand { font-size: 20px; }
+            .tarjeta-producto img { height: 150px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="mostrarSeccion('catalogo')" style="display:flex; align-items:center; gap:10px;">
+                <img src="../assets/img/solo-icono-del-logo.png" alt="Gestaurum" style="height:40px; width:40px; object-fit:contain;">
+                <span style="font-size:20px; font-weight:800; letter-spacing:1px;">GESTAURUM</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNavegacion">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menuNavegacion">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+                    <!-- Selector de idioma (RF-01) -->
+                    <li class="nav-item">
+                        <select class="select-idioma form-select form-select-sm" style="width:auto; background: transparent; color: white; border-color: rgba(255,255,255,0.3);">
+                            <option value="es" style="color:black;">🇪🇸 Español</option>
+                            <option value="en" style="color:black;">🇺🇸 English</option>
+                        </select>
+                    </li>
+
+                    <!-- Usuario logueado (simulado) -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle"></i> <span id="nombreUsuario">Juan P.</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#" onclick="mostrarSeccion('perfil')"><i class="fas fa-id-card"></i> <span data-i18n="nav.profile">Mi Perfil</span></a></li>
+                            <li><a class="dropdown-item" href="#" onclick="mostrarSeccion('historial')"><i class="fas fa-history"></i> <span data-i18n="nav.history">Mis Compras</span></a></li>
+                            <li><a class="dropdown-item" href="#" onclick="abrirCarrito()"><i class="fas fa-shopping-cart"></i> <span data-i18n="nav.cart">Mi Carrito</span></a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#" onclick="cerrarSesion()"><i class="fas fa-sign-out-alt"></i> <span data-i18n="btn.logout">Cerrar Sesión</span></a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Botón carrito en navbar -->
+                    <li class="nav-item">
+                        <a class="nav-link position-relative" href="#" onclick="abrirCarrito()">
+                            <i class="fas fa-shopping-cart fa-lg"></i>
+                            <span class="etiqueta-carrito" id="carritoContador">3</span>
+                        </a>
+                    </li>
+
+                    <!-- Login/Registro (visible cuando NO está logueado) -->
+                    <li class="nav-item" id="botonesLogin">
+                        <a class="btn btn-contorno-dorado btn-sm me-1" href="login.html"><i class="fas fa-sign-in-alt"></i> <span data-i18n="btn.login">Iniciar Sesión</span></a>
+                        <a class="btn btn-dorado btn-sm" href="registro.html"><i class="fas fa-user-plus"></i> <span data-i18n="btn.register">Registrarse</span></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== CONTENIDO PRINCIPAL ===== -->
+    <div class="container mt-4 flex-grow-1">
+
+        <!-- ============================================================= -->
+        <!-- SECCIÓN 1: CATÁLOGO (por defecto activa) (CU-14, RF-17, RF-20) -->
+        <!-- ============================================================= -->
+        <div id="seccion-catalogo" class="seccion active">
+            <!-- Filtros -->
+            <div class="row g-2 mb-4">
+                <div class="col-12 col-md-4">
+                    <input type="text" class="form-control" id="filtroBusqueda" data-i18n-placeholder="placeholder.search" placeholder="Buscar artículos..." onkeyup="aplicarFiltros()">
+                </div>
+                <div class="col-12 col-md-3">
+                    <select class="form-select" id="filtroCategoria" onchange="aplicarFiltros()">
+                        <option value="" data-i18n="lbl.allCategories">Todas las categorías</option>
+                    </select>
+                </div>
+                <div class="col-6 col-md-2">
+                    <input type="number" class="form-control" id="filtroPrecioMin" data-i18n-placeholder="placeholder.priceMin" placeholder="Precio min" onchange="aplicarFiltros()">
+                </div>
+                <div class="col-6 col-md-2">
+                    <input type="number" class="form-control" id="filtroPrecioMax" data-i18n-placeholder="placeholder.priceMax" placeholder="Precio max" onchange="aplicarFiltros()">
+                </div>
+                <div class="col-12 col-md-1">
+                    <button class="btn btn-dorado w-100" onclick="aplicarFiltros()"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+
+            <!-- Grid de productos -->
+            <div class="row g-4" id="cuadriculaProductos">
+                <div class="col-12 text-center text-muted py-5">
+                    <i class="fas fa-spinner fa-spin fa-2x mb-3"></i><br>
+                    <span data-i18n="msg.loadingCatalog">Cargando catálogo...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================= -->
+        <!-- SECCIÓN 2: PERFIL DE CLIENTE (CU-13, RF-12)                   -->
+        <!-- SP: sp_editar_perfil_cliente(id, nombre, apellido, teléfono,  -->
+        <!--     nuevo_hash) — el correo NO es editable por el SP          -->
+        <!-- ============================================================= -->
+        <div id="seccion-perfil" class="seccion">
+            <div class="modulo-tarjeta">
+                <h4><i class="fas fa-id-card"></i> <span data-i18n="nav.profile">Mi Perfil</span></h4>
+                <hr>
+                <div class="row">
+                    <div class="col-md-6">
+                        <!-- codigo_membresia: solo lectura, autogenerado (MEM-NNNNNN) -->
+                        <div class="mb-3">
+                            <label><strong><span data-i18n="lbl.memberCode">Código de membresía</span>:</strong></label><br>
+                            <input type="text" class="form-control" id="perfilCodigo" value="MEM-000123" readonly
+                                   style="background:#f8f9fa; font-weight:bold; color:var(--gold); cursor:default;">
+                            <small class="text-muted" data-i18n="msg.autoGenerated">Autogenerado. No editable.</small>
+                        </div>
+                        <!-- nombre VARCHAR(80) — editable -->
+                        <div class="mb-3">
+                            <label><span data-i18n="lbl.name">Nombre</span> <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="perfilNombre" value="Juan" maxlength="80" required>
+                        </div>
+                        <!-- apellido VARCHAR(80) — editable -->
+                        <div class="mb-3">
+                            <label><span data-i18n="lbl.lastName">Apellido</span> <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="perfilApellido" value="Pérez" maxlength="80" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <!-- correo VARCHAR(150): solo lectura (sp_editar_perfil_cliente no modifica correo) -->
+                        <div class="mb-3">
+                            <label><span data-i18n="lbl.email">Correo electrónico</span></label>
+                            <input type="email" class="form-control" id="perfilCorreo" value="juan@mail.com" readonly
+                                   style="background:#f8f9fa; cursor:default;">
+                            <small class="text-muted" data-i18n="msg.emailUnmodifiable">El correo no puede modificarse.</small>
+                        </div>
+                        <!-- telefono VARCHAR(20) — editable (opcional) -->
+                        <div class="mb-3">
+                            <label><span data-i18n="lbl.phone">Teléfono</span></label>
+                            <input type="text" class="form-control" id="perfilTelefono" value="9999-1111" maxlength="20"
+                                   data-i18n-placeholder="placeholder.phone" placeholder="+504 9999-9999">
+                        </div>
+                        <!-- contrasena_hash: campo nueva contraseña (opcional en edición) -->
+                        <!-- SP recibe p_nuevo_hash: si es NULL no cambia la contraseña -->
+                        <div class="mb-3">
+                            <label><span data-i18n="lbl.newPassword">Nueva Contraseña</span></label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="perfilContrasena"
+                                       data-i18n-placeholder="placeholder.leaveEmpty" placeholder="Dejar vacío para no cambiar">
+                                <button class="btn btn-outline-secondary toggle-password" type="button" tabindex="-1"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="mb-3" id="perfilConfirmWrap" style="display:none;">
+                            <label><span data-i18n="lbl.confirmNewPassword">Confirmar nueva contraseña</span></label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="perfilConfirmarContrasena"
+                                       data-i18n-placeholder="placeholder.confirmNewPassword" placeholder="Repite la nueva contraseña">
+                                <button class="btn btn-outline-secondary toggle-password" type="button" tabindex="-1"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-dorado" onclick="guardarPerfil()"><i class="fas fa-save"></i> <span id="lblGuardarPerfil">Guardar Cambios</span></button>
+            </div>
+        </div>
+
+        <!-- ============================================================= -->
+        <!-- SECCIÓN 3: HISTORIAL DE COMPRAS (CU-19, RF-11, RF-27)         -->
+        <!-- Tabla BD: venta (folio, fecha_venta, subtotal, impuesto,       -->
+        <!--           total, id_metodo) + metodo_pago (nombre)             -->
+        <!-- SP: sp_historial_cliente → folio, fecha_venta, subtotal,       -->
+        <!--     impuesto, total, metodo_pago                               -->
+        <!-- ============================================================= -->
+        <div id="seccion-historial" class="seccion">
+            <div class="modulo-tarjeta">
+                <h4><i class="fas fa-history"></i> <span id="lblHistorialTitulo">Mis Compras</span></h4>
+                <hr>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th><span data-i18n="lbl.invoiceFolio">Folio</span></th>
+                                <th><span data-i18n="lbl.date">Fecha</span></th>
+                                <!-- venta.subtotal DECIMAL(10,2) -->
+                                <th><span data-i18n="lbl.subtotal">Subtotal</span></th>
+                                <!-- venta.impuesto DECIMAL(10,2) — siempre 15% del subtotal -->
+                                <th><span data-i18n="lbl.tax">ISV (15%)</span></th>
+                                <!-- venta.total DECIMAL(10,2) -->
+                                <th><span data-i18n="lbl.total">Total</span></th>
+                                <!-- metodo_pago.nombre JOIN por id_metodo -->
+                                <th><span data-i18n="lbl.payMethod">Método</span></th>
+                                <th><span data-i18n="lbl.action">Acción</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="historialComprasBody">
+                            <tr>
+                                <td colspan="7" class="text-center text-muted py-4">
+                                    <i class="fas fa-spinner fa-spin"></i> <span data-i18n="msg.loadingHistory">Cargando historial...</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="footer">
+        <div class="container">
+            <p class="mb-0">&copy; 2026 <span id="lblFooter">GESTAURUM — Sistema de Gestión de Coleccionables. Todos los derechos reservados.</span></p>
+        </div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- ===================== MODALES ============================= -->
+    <!-- ========================================================== -->
+
+    <!-- MODAL: Detalle de producto -->
+    <div class="modal fade" id="modalDetalleProducto" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-box-open"></i> <span data-i18n="lbl.productDetail">Detalle del Producto</span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img id="detalleImagen" src="https://via.placeholder.com/400x200/1A3A4A/C5A55A" class="img-fluid rounded mb-3" style="width:100%;">
+                    <h4 id="detalleNombre">Producto</h4>
+                    <p><strong><span data-i18n="lbl.price">Precio</span>:</strong> <span id="detallePrecio">L. 0.00</span></p>
+                    <p><strong><span data-i18n="lbl.stock">Stock</span>:</strong> <span id="detalleStock">0</span> <span data-i18n="lbl.units">unidades</span></p>
+                    <p><strong><span data-i18n="lbl.description">Descripción</span>:</strong> <span id="detalleDescripcion">Descripción del producto</span></p>
+                    <p><strong><span data-i18n="lbl.category">Categorías</span>:</strong> <span id="detalleCategorias">-</span></p>
+                    <button class="btn btn-dorado w-100" id="detalleBtnAgregar" onclick="agregarDesdeDetalle()"><i class="fas fa-cart-plus"></i> <span data-i18n="btn.addCart">Agregar al carrito</span></button>
+                    <!-- Transición: Detalle de Producto -> Volver al Catálogo -->
+                    <button class="btn btn-outline-secondary w-100 mt-2" data-bs-dismiss="modal"><i class="fas fa-arrow-left"></i> <span data-i18n="btn.backToCatalog">Volver al Catálogo</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Carrito de compras (CU-15, CU-16, CU-17, CU-18, RF-21, RF-22, RF-28) -->
+    <div class="modal fade" id="modalCarrito" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-shopping-cart"></i> <span data-i18n="nav.cart">Mi Carrito</span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="carritoLista">
+                        <!-- sp_ver_carrito: id_detalle, id_articulo, nombre, foto_url,    -->
+                        <!--   cantidad, precio_unitario, subtotal, stock_actual, disponible -->
+                        <ul class="list-group" id="carritoItems">
+                            <!-- Fila 1: Figura Dragon Ball — stock_actual=45, disponible=1 -->
+                            <li class="list-group-item" data-id="1" data-stock="45">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong>Figura Dragon Ball</strong>
+                                        <span class="badge bg-secondary ms-1">L. 500.00 c/u</span>
+                                        <!-- stock_actual: validación de disponibilidad (sp_actualizar_cantidad_carrito) -->
+                                        <small class="text-success d-block"><i class="fas fa-check-circle"></i> Stock disponible: 45 uds</small>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <!-- cantidad INT UNSIGNED — máx = stock_actual -->
+                                        <input type="number" value="2" min="1" max="45" class="form-control form-control-sm" style="width:70px;" onchange="actualizarCantidadCarrito(1, this.value)">
+                                        <span class="fw-bold" id="subtotal1">L. 1,000.00</span>
+                                        <button class="btn btn-sm btn-outline-danger" onclick="eliminarDelCarrito(1)"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </div>
+                            </li>
+                            <!-- Fila 2: Cómic Marvel — stock_actual=3, disponible=1 -->
+                            <li class="list-group-item" data-id="2" data-stock="3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong>Cómic Marvel #1</strong>
+                                        <span class="badge bg-secondary ms-1">L. 300.00 c/u</span>
+                                        <!-- stock_actual bajo: advertencia visual -->
+                                        <small class="text-warning d-block"><i class="fas fa-exclamation-triangle"></i> Stock disponible: 3 uds (¡Últimas!)</small>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <input type="number" value="1" min="1" max="3" class="form-control form-control-sm" style="width:70px;" onchange="actualizarCantidadCarrito(2, this.value)">
+                                        <span class="fw-bold" id="subtotal2">L. 300.00</span>
+                                        <button class="btn btn-sm btn-outline-danger" onclick="eliminarDelCarrito(2)"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Resumen con desglose fiscal — tabla venta: subtotal, impuesto(15%), total -->
+                    <div class="mt-3 p-3 bg-light rounded">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <!-- subtotal, impuesto, total según sp_generar_venta -->
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span class="text-muted" data-i18n="lbl.subtotal">Subtotal:</span>
+                                    <span id="carritoSubtotal">L. 1,300.00</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-1 text-muted small">
+                                    <span data-i18n="lbl.tax">ISV (15%):</span>
+                                    <span id="carritoImpuesto">L. 195.00</span>
+                                </div>
+                                <hr class="my-1">
+                                <h5 class="d-flex justify-content-between">
+                                    <span data-i18n="lbl.total">Total</span>:
+                                    <span id="carritoTotal" style="color:var(--gold);">L. 1,495.00</span>
+                                </h5>
+                                <p class="text-muted small mt-1"><i class="fas fa-info-circle"></i> <span data-i18n="msg.purchaseInStore">La compra se concreta en tienda física. Los precios son aproximados.</span></p>
+                            </div>
+                            <div class="col-md-6 text-end">
+                                <button class="btn btn-dorado w-100" onclick="comprarEnTienda()"><i class="fas fa-store"></i> <span data-i18n="btn.buyInStore">Comprar en tienda</span></button>
+                                <button class="btn btn-outline-danger w-100 mt-2" onclick="vaciarCarrito()"><i class="fas fa-trash-alt"></i> <span data-i18n="btn.emptyCart">Vaciar carrito</span></button>
+                                <!-- Transición: Carrito -> Seguir comprando (Catalogo) -->
+                                <button class="btn btn-outline-secondary w-100 mt-2" data-bs-dismiss="modal"><i class="fas fa-arrow-left"></i> <span data-i18n="btn.back">Volver</span></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Detalle de factura -->
+    <div class="modal fade" id="modalFactura" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-file-invoice"></i> <span data-i18n="lbl.invoiceDetail">Detalle de Factura</span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- tabla venta: folio, fecha_venta — CU-19 Ver Historial -->
+                    <div class="row mb-3">
+                        <div class="col-md-6"><strong><span data-i18n="lbl.invoiceFolio">Folio</span>:</strong> <span id="factFolio">FAC-20260624-000001</span></div>
+                        <div class="col-md-6"><strong><span data-i18n="lbl.date">Fecha</span>:</strong> <span id="factFecha">24/06/2026 14:30</span></div>
+                    </div>
+                    <!-- tabla venta_detalle: articulo, cantidad, precio_unitario, subtotal -->
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr><th><span data-i18n="lbl.article">Artículo</span></th><th><span data-i18n="lbl.qty">Cant.</span></th><th><span data-i18n="lbl.unitPrice">Precio Unit.</span></th><th><span data-i18n="lbl.subtotal">Subtotal</span></th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Figura Dragon Ball</td><td>2</td><td>L. 500.00</td><td>L. 1,000.00</td></tr>
+                                <tr><td>Cómic Marvel #1</td><td>1</td><td>L. 300.00</td><td>L. 300.00</td></tr>
+                            </tbody>
+                            <!-- tabla venta: subtotal, impuesto(15%), total -->
+                            <tfoot class="table-light">
+                                <tr><td colspan="3" class="text-end" data-i18n="lbl.subtotal">Subtotal:</td><td>L. 1,300.00</td></tr>
+                                <tr><td colspan="3" class="text-end text-muted small" data-i18n="lbl.tax">ISV (15%):</td><td class="text-muted small">L. 195.00</td></tr>
+                                <tr><th colspan="3" class="text-end"><span data-i18n="lbl.total">Total</span>:</th><th style="color:var(--gold)">L. 1,495.00</th></tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    <!-- tabla venta: id_metodo (metodo_pago), referencia_pago -->
+                    <p><strong><span data-i18n="lbl.payMethod">Método de pago</span>:</strong> Tarjeta | <strong><span data-i18n="lbl.reference">Referencia</span>:</strong> ****1234</p>
+                </div>
+                <!-- Transición: Detalle de Factura -> Volver a Historial -->
+                <div class="modal-footer">
+                    <button class="btn btn-outline-danger me-auto" onclick="window.print()"><i class="fas fa-file-pdf"></i> <span data-i18n="btn.printPdf">Imprimir PDF</span></button>
+                    <button class="btn btn-secondary" data-bs-dismiss="modal"><i class="fas fa-arrow-left"></i> <span data-i18n="btn.back">Volver</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- SCRIPTS -->
+    <!-- ========================================================== -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="public-functions.js"></script>
+
+    <script>
+        $(document).on('click', '.toggle-password', function() {
+            let input = $(this).closest('.input-group').find('input');
+            let icon = $(this).find('i');
+            if (input.attr('type') === 'password') {
+                input.attr('type', 'text');
+                icon.removeClass('fa-eye').addClass('fa-eye-slash');
+            } else {
+                input.attr('type', 'password');
+                icon.removeClass('fa-eye-slash').addClass('fa-eye');
+            }
+        });
+    </script>
+</body>
+</html>

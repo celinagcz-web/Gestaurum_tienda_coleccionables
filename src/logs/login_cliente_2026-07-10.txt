@@ -1,0 +1,4 @@
+[2026-07-10 10:50:02] Intento fallido - correo: cliente@mail.com - IP: 127.0.0.1
+[2026-07-10 10:50:26] Intento fallido - correo: cliente@mail.com - IP: 127.0.0.1
+[2026-07-10 10:59:03] Intento fallido - correo: cliente@mail.com - IP: 127.0.0.1
+[2026-07-10 11:09:58] Intento fallido - correo: cliente@mail.com - IP: 127.0.0.1

@@ -1,0 +1,5 @@
+[2026-07-08 07:01:25] | Usuario: danielaempleado@coleccionables.hn | Acción: Intento de login fallido | Detalles: No tiene privilegios para acceder al recurso! Tu cuenta está inactiva o bloqueada. Contacta al administrador. | IP: ::1
+[2026-07-08 07:01:30] | Usuario: admin@coleccionables.hn | Acción: Inicio de sesión exitoso | Detalles: Panel administrativo | IP: ::1
+[2026-07-08 07:01:52] | Usuario: danielaempleado@coleccionables.hn | Acción: Inicio de sesión exitoso | Detalles: Panel administrativo | IP: ::1
+[2026-07-08 07:02:11] | Usuario: Admin | Acción: Generó venta N/A | Detalles:  | IP: ::1
+[2026-07-08 07:02:18] | Usuario: admin@coleccionables.hn | Acción: Inicio de sesión exitoso | Detalles: Panel administrativo | IP: ::1

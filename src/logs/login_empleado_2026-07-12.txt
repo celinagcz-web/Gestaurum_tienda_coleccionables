@@ -1,0 +1,6 @@
+[2026-07-12 23:25:41] Intento fallido - correo: test10@correo.com - IP: ::1
+[2026-07-12 23:25:44] Intento fallido - correo: test10@correo.com - IP: ::1
+[2026-07-12 23:25:47] Intento fallido - correo: test10@correo.com - IP: ::1
+[2026-07-12 23:25:49] Intento fallido - correo: test10@correo.com - IP: ::1
+[2026-07-12 23:25:51] Intento fallido - correo: test10@correo.com - IP: ::1
+[2026-07-12 23:25:53] Intento fallido - correo: test10@correo.com - IP: ::1

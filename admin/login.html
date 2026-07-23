@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso Administrativo — GESTAURUM</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        :root {
+            --petrol: #1A3A4A;
+            --gold: #C5A55A;
+            --gold-light: #e8d5a3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .contenedor-login {
+            width: 100%;
+            max-width: 440px;
+            background: white;
+            border-radius: 16px;
+            padding: 40px 35px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+            border-top: 6px solid var(--gold);
+        }
+
+        .contenedor-login .area-logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .contenedor-login .area-logo h2 {
+            color: var(--petrol);
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .contenedor-login .area-logo h2 i {
+            color: var(--gold);
+        }
+
+        .contenedor-login .area-logo small {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .contenedor-login .language-selector {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+
+        .contenedor-login .language-selector select {
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            padding: 5px 15px;
+            font-size: 13px;
+            background: white;
+            color: #333;
+            cursor: pointer;
+        }
+
+        .contenedor-login .form-control {
+            border-radius: 10px;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            font-size: 14px;
+        }
+
+        .contenedor-login .form-control:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(197, 165, 90, 0.2);
+        }
+
+        .contenedor-login .btn-iniciar {
+            background: var(--gold);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 12px;
+            font-weight: bold;
+            font-size: 16px;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .contenedor-login .btn-iniciar:hover {
+            background: #b3944a;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(197, 165, 90, 0.3);
+        }
+
+        .contenedor-login .btn-iniciar i {
+            margin-right: 8px;
+        }
+
+        .contenedor-login .enlace-olvido {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .contenedor-login .enlace-olvido a {
+            color: var(--petrol);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .contenedor-login .enlace-olvido a:hover {
+            color: var(--gold);
+            text-decoration: underline;
+        }
+
+        .contenedor-login .register-info {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .contenedor-login .register-info a {
+            color: var(--gold);
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .contenedor-login .register-info a:hover {
+            text-decoration: underline;
+        }
+
+        .contenedor-login .attempts-warning {
+            font-size: 13px;
+            color: #dc3545;
+            background: #f8d7da;
+            border-radius: 8px;
+            padding: 8px 12px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .contenedor-login .attempts-warning.show {
+            display: block;
+        }
+
+        @media (max-width: 480px) {
+            .contenedor-login {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor-login">
+        <!-- Selector de Idioma (RF-01) -->
+        <div class="language-selector">
+            <select id="langSelect" class="select-idioma" onchange="cambiarIdioma(this.value)">
+                <option value="es">🇪🇸 Español</option>
+                <option value="en">🇺🇸 English</option>
+            </select>
+        </div>
+
+        <!-- Logo / Título -->
+        <div class="area-logo">
+            <img src="../assets/img/logo-completo-de-gestaurum.png" alt="Gestaurum"
+                style="width:240px; max-width:100%; margin-bottom:12px;">
+            <small data-i18n="lbl.adminPanel">Panel de Administración</small>
+        </div>
+
+        <!-- Formulario de Login -->
+        <form id="formularioLogin" onsubmit="return procesarLogin(event)">
+            <!-- correo VARCHAR(150) -->
+            <div class="mb-3">
+                <label for="correo" class="form-label"><i class="fas fa-envelope"></i> <span id="lblCorreo" data-i18n="lbl.email">Correo
+                        electrónico</span></label>
+                <input type="email" class="form-control" id="correo" name="correo" data-i18n-placeholder="placeholder.email" placeholder="admin@tienda.com"
+                    required autofocus>
+            </div>
+            <!-- contrasena_hash VARCHAR(255) -->
+            <div class="mb-3">
+                <label for="contrasena" class="form-label"><i class="fas fa-lock"></i> <span
+                        id="lblContrasena" data-i18n="lbl.password">Contraseña</span></label>
+                <div class="input-group">
+                    <input type="password" class="form-control" id="contrasena" name="contrasena" data-i18n-placeholder="placeholder.password" placeholder="********"
+                        required>
+                    <button class="btn btn-outline-secondary toggle-password" type="button" tabindex="-1"><i class="fas fa-eye"></i></button>
+                </div>
+            </div>
+
+            <!-- Advertencia de intentos fallidos (CU-20, RF-08) -->
+            <div class="attempts-warning" id="advertenciaIntentos" style="display:none; color:red; margin-bottom:15px;">
+                <i class="fas fa-exclamation-triangle"></i> <span id="textoAdvertencia" data-i18n="msg.accountLocked">Cuenta bloqueada por 15
+                    minutos.</span>
+            </div>
+
+            <!-- Botón de Iniciar Sesión (CU-02) -->
+            <button type="submit" class="btn btn-gold w-100" id="btnIniciarSesion"
+                style="background:var(--gold); color:white; border:none; padding:10px; border-radius:8px;">
+                <i class="fas fa-sign-in-alt"></i> <span id="lblBtnIniciar" data-i18n="btn.login">Iniciar Sesión</span>
+            </button>
+
+            <div class="enlace-olvido">
+                <a href="#" data-bs-toggle="modal" data-bs-target="#modalRecuperar"
+                    style="color:var(--gold);"><span id="lblOlvidaste" data-i18n="lbl.forgotPassword">¿Olvidaste tu contraseña?</span></a>
+            </div>
+
+            <div class="register-info">
+                <span id="lblNoAccount" data-i18n="lbl.noAccount">¿No tienes cuenta?</span> <a href="#"
+                    onclick="solicitarAcceso(event)"><span
+                        id="lblRegisterLink" data-i18n="lbl.requestAccess">Solicitar acceso</span></a>
+            </div>
+        </form>
+    </div>
+
+    <!-- MODAL RECUPERACIÓN DE CONTRASEÑA -->
+    <div class="modal fade" id="modalRecuperar" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header" style="background:var(--petrol); color:white;">
+                    <h5 class="modal-title">Recuperar Contraseña</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" style="filter: invert(1);"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Ingresa tu correo de empleado y te enviaremos instrucciones.</p>
+                    <div class="mb-3">
+                        <label>Correo Electrónico</label>
+                        <input type="email" id="correoRecuperar" class="form-control" placeholder="admin@tienda.com">
+                    </div>
+                    <button class="btn btn-gold w-100"
+                        style="background:var(--gold); color:white; border:none; padding:10px; border-radius:8px;"
+                        onclick="enviarRecuperacion()">Enviar Enlace</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL RESTABLECER CONTRASEÑA -->
+    <div class="modal fade" id="modalResetear" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header" style="background:var(--petrol); color:white;">
+                    <h5 class="modal-title">Restablecer Contraseña</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" style="filter: invert(1);"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Ingresa el token que recibiste y tu nueva contraseña.</p>
+                    <div class="mb-3">
+                        <label>Token de Seguridad</label>
+                        <input type="text" id="tokenRecuperacion" class="form-control" placeholder="Pega el token aquí">
+                    </div>
+                    <div class="mb-3">
+                        <label>Nueva Contraseña</label>
+                        <div class="input-group">
+                            <input type="password" id="nuevaContrasenaReset" class="form-control" placeholder="Mínimo 8 caracteres">
+                            <button class="btn btn-outline-secondary toggle-password" type="button" tabindex="-1"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <button class="btn btn-gold w-100"
+                        style="background:var(--gold); color:white; border:none; padding:10px; border-radius:8px;"
+                        onclick="resetearContrasena()">Restablecer Contraseña</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        $(document).on('click', '.toggle-password', function() {
+            let input = $(this).closest('.input-group').find('input');
+            let icon = $(this).find('i');
+            if (input.attr('type') === 'password') {
+                input.attr('type', 'text');
+                icon.removeClass('fa-eye').addClass('fa-eye-slash');
+            } else {
+                input.attr('type', 'password');
+                icon.removeClass('fa-eye-slash').addClass('fa-eye');
+            }
+        });
+
+        // URL BASE DE LA API 
+        // ============================================================
+        const API_BASE = '../public';
+
+        // ============================================================
+        // 1. SISTEMA DE IDIOMA (RF-01)
+        // ============================================================
+        let idiomaActual = localStorage.getItem('idioma') || 'es';
+        let traduccionesCache = {};
+
+        window.traducir = function(clave) {
+            if (traduccionesCache[idiomaActual] && traduccionesCache[idiomaActual][clave]) {
+                return traduccionesCache[idiomaActual][clave];
+            }
+            return clave;
+        };
+
+        function cambiarIdioma(lang) {
+            idiomaActual = lang;
+            localStorage.setItem('idioma', lang);
+            
+            // Actualizar selectores de idioma en la interfaz si existen
+            document.querySelectorAll('.select-idioma').forEach(sel => sel.value = lang);
+
+            if (traduccionesCache[lang]) {
+                aplicarTraducciones(traduccionesCache[lang], lang);
+            } else {
+                $.ajax({
+                    url: API_BASE + '/dialogos/' + lang,
+                    type: 'GET',
+                    success: function(respuesta) {
+                        if (respuesta.status === 'OK') {
+                            traduccionesCache[lang] = respuesta.message;
+                            aplicarTraducciones(respuesta.message, lang);
+                        }
+                    }
+                });
+            }
+        }
+
+        function aplicarTraducciones(t, lang) {
+            // Textos normales
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const clave = el.getAttribute('data-i18n');
+                if (t[clave]) {
+                    el.textContent = t[clave];
+                }
+            });
+
+            // Placeholders
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const clave = el.getAttribute('data-i18n-placeholder');
+                if (t[clave]) {
+                    el.placeholder = t[clave];
+                }
+            });
+
+            document.getElementById('formularioLogin').dataset.lang = lang;
+        }
+
+        $(document).ready(function() {
+            cambiarIdioma(idiomaActual);
+            $(document).on('change', '.select-idioma', function() {
+                cambiarIdioma(this.value);
+            });
+        });
+
+        // ============================================================
+        // 2. PROCESO DE LOGIN — REAL con API REST + JWT
+        // ============================================================
+        function procesarLogin(e) {
+            e.preventDefault();
+
+            const correo = document.getElementById('correo').value.trim();
+            const contrasena = document.getElementById('contrasena').value.trim();
+            const lang = document.getElementById('formularioLogin').dataset.lang || 'es';
+            const t = traduccionesCache[lang] || {};
+            const btnIniciarSesion = document.getElementById('btnIniciarSesion');
+
+            if (!correo || !contrasena) {
+                Swal.fire({ icon: 'warning', title: 'Atención', text: 'Completa todos los campos.' });
+                return false;
+            }
+
+            // Mostrar estado de carga
+            btnIniciarSesion.disabled = true;
+            btnIniciarSesion.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Cargando...';
+
+            $.ajax({
+                url: API_BASE + '/auth/login_empleado',
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ correo: correo, contrasena: contrasena }),
+                success: function (res) {
+                    if (res.status === 'OK' && res.message && res.message.token) {
+                        const usuario = res.message;
+                        // Guardar token y datos de usuario en sessionStorage
+                        sessionStorage.setItem('token', usuario.token);
+                        sessionStorage.setItem('usuario', JSON.stringify({
+                            id: usuario.id,
+                            nombre: usuario.nombre,
+                            apellido: usuario.apellido,
+                            id_rol: usuario.id_rol,
+                            tipo: usuario.tipo
+                        }));
+
+                        Swal.fire({
+                            icon: 'success', title: '¡Bienvenido!',
+                            text: 'Redirigiendo al panel de control...',
+                            timer: 1200, showConfirmButton: false
+                        }).then(() => { window.location.href = 'index.html'; });
+                    } else {
+                        Swal.fire({ icon: 'error', title: 'Error', text: res.message || t.errorLogin });
+                        btnIniciarSesion.disabled = false;
+                        btnIniciarSesion.innerHTML = '<i class="fas fa-sign-in-alt"></i> <span id="lblBtnIniciar">' + t.lblBtnIniciar + '</span>';
+                    }
+                },
+                error: function (xhr) {
+                    const msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : t.errorLogin;
+                    if (msg.includes('bloqueada')) {
+                        document.getElementById('advertenciaIntentos').style.display = 'block';
+                    }
+                    Swal.fire({ icon: 'error', title: 'Error', text: msg });
+                    btnIniciarSesion.disabled = false;
+                    btnIniciarSesion.innerHTML = '<i class="fas fa-sign-in-alt"></i> <span id="lblBtnIniciar">' + t.lblBtnIniciar + '</span>';
+                }
+            });
+
+            return false;
+        }
+
+        // ============================================================
+        // 3. RECUPERACIÓN DE CONTRASEÑA (CU-25) — simulado
+        // ============================================================
+        function enviarRecuperacion() {
+            const correo = document.getElementById('correoRecuperar').value.trim();
+            if (!correo) {
+                Swal.fire('Atención', 'Por favor ingresa tu correo.', 'warning');
+                return;
+            }
+            $.ajax({
+                url: API_BASE + '/auth/recuperar-empleado',
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ correo: correo }),
+                success: function(respuesta) {
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('modalRecuperar'));
+                    modal.hide();
+                    
+                    if (respuesta.status === 'OK' && respuesta.message && respuesta.message.token) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Recuperación Simulada',
+                            html: `<p>Simulación de correo electrónico.</p>
+                                   <div class="alert alert-warning"><strong>Token:</strong> ${respuesta.message.token}</div>
+                                   <p>Copia este token para restablecer tu contraseña.</p>`,
+                            confirmButtonColor: '#C5A55A',
+                            confirmButtonText: 'Ingresar Token'
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                abrirModalReset();
+                            }
+                        });
+                    } else {
+                        Swal.fire({ icon: 'error', title: 'Error', text: respuesta.message || 'Error al generar el token.', confirmButtonColor: '#C5A55A' });
+                    }
+                },
+                error: function(xhr) {
+                    const mensaje = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Error de conexión.';
+                    Swal.fire({ icon: 'error', title: 'Error', text: mensaje, confirmButtonColor: '#C5A55A' });
+                }
+            });
+        }
+
+        function abrirModalReset() {
+            const modal = new bootstrap.Modal(document.getElementById('modalResetear'));
+            modal.show();
+        }
+
+        function resetearContrasena() {
+            const token = document.getElementById('tokenRecuperacion').value.trim();
+            const nuevaContrasena = document.getElementById('nuevaContrasenaReset').value.trim();
+
+            if (!token || !nuevaContrasena) {
+                Swal.fire('Atención', 'Completa ambos campos.', 'warning');
+                return;
+            }
+
+            $.ajax({
+                url: API_BASE + '/auth/resetear-empleado',
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ token: token, nueva_contrasena: nuevaContrasena }),
+                success: function(respuesta) {
+                    if (respuesta.status === 'OK') {
+                        const modal = bootstrap.Modal.getInstance(document.getElementById('modalResetear'));
+                        modal.hide();
+                        Swal.fire({ icon: 'success', title: '¡Éxito!', text: 'Contraseña actualizada. Ya puedes iniciar sesión.', confirmButtonColor: '#C5A55A' });
+                    } else {
+                        Swal.fire({ icon: 'error', title: 'Error', text: respuesta.message || 'Error al actualizar.', confirmButtonColor: '#C5A55A' });
+                    }
+                },
+                error: function(xhr) {
+                    const mensaje = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Error de conexión.';
+                    Swal.fire({ icon: 'error', title: 'Error', text: mensaje, confirmButtonColor: '#C5A55A' });
+                }
+            });
+        }
+
+        // ============================================================
+        // 3.5. SOLICITAR ACCESO (Empleados)
+        // ============================================================
+        function solicitarAcceso(e) {
+            e.preventDefault();
+            Swal.fire({
+                icon: 'info',
+                title: 'Acceso Restringido',
+                text: 'El acceso al panel administrativo es exclusivo para empleados. Por favor, comunícate con el Administrador (admin@gestaurum.hn) para solicitar la creación de tu cuenta.',
+                confirmButtonColor: '#C5A55A',
+                confirmButtonText: 'Entendido'
+            });
+        }
+
+        // ============================================================
+        // 4. INICIALIZACIÓN
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', function () {
+            // Si ya hay sesión activa, redirigir directo al panel
+            if (sessionStorage.getItem('token') && sessionStorage.getItem('usuario')) {
+                window.location.href = 'index.html';
+                return;
+            }
+            cambiarIdioma(idiomaActual);
+            document.getElementById('formularioLogin').dataset.lang = idiomaActual;
+        });
+    </script>
+
+</body>
+
+</html>
+</script>
+
+</body>
+
+</html>

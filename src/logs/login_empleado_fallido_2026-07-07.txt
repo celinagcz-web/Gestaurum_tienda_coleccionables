@@ -1,0 +1,14 @@
+[2026-07-07 06:09:27] Intento fallido - correo: darwin@correo.com - IP: ::1
+[2026-07-07 06:10:02] Intento fallido - correo: daniela@coleccionables.hn - IP: ::1
+[2026-07-07 06:10:09] Intento fallido - correo: daniela@coleccionables.hn - IP: ::1
+[2026-07-07 06:17:53] Intento fallido - correo: admin@coleccionables.hn - IP: ::1
+[2026-07-07 06:17:57] Intento fallido - correo: admin@coleccionables.hn - IP: ::1
+[2026-07-07 06:23:58] Intento fallido - correo: admin@coleccionables.hn - IP: ::1
+[2026-07-07 06:39:00] Intento fallido - correo: daniela@coleccionables.hn - IP: ::1
+[2026-07-07 06:40:20] Intento fallido - correo: danielaempleado@coleccionables.hn - IP: ::1
+[2026-07-07 06:40:28] Intento fallido - correo: danielaempleado@coleccionables.hn - IP: ::1
+[2026-07-07 06:46:30] Intento fallido - correo: danielaempleado@coleccionables.hn - IP: ::1
+[2026-07-07 06:46:38] Intento fallido - correo: danielaempleado@coleccionables.hn - IP: ::1
+[2026-07-07 06:46:50] Intento fallido - correo: danielaempleado@coleccionables.hn - IP: ::1
+[2026-07-07 06:47:47] Intento fallido - correo: danielaempleado@coleccionables.hn - IP: ::1
+[2026-07-07 06:48:38] Intento fallido - correo: admin@coleccionables.hn - IP: ::1

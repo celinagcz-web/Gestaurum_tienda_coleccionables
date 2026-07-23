@@ -1,0 +1,17 @@
+RewriteEngine On
+Options All -Indexes
+
+<files .htaccess>
+order allow,deny
+deny from all
+</files>
+
+AddType application/x-httpd-php .nas
+
+# Pasar el header Authorization a PHP (necesario para JWT en algunos servidores)
+RewriteCond %{HTTP:Authorization} ^(.*)
+RewriteRule .* - [e=HTTP_AUTHORIZATION:%1]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([0-9a-zA-Z-_@./]+)$ index.php?route=$1 [QSA]

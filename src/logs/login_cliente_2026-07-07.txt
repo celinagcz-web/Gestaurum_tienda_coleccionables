@@ -1,0 +1,8 @@
+[2026-07-07 09:20:45] Intento fallido - correo: cliente@mail.com - IP: ::1
+[2026-07-07 09:22:40] Intento fallido - correo: juan@mail.com - IP: ::1
+[2026-07-07 09:46:07] Intento fallido - correo: rosa@coleccionables.hn - IP: ::1
+[2026-07-07 13:14:24] Intento fallido - correo: alicia@correo.com - IP: ::1
+[2026-07-07 14:14:48] Intento fallido - correo: michelle@correo.com - IP: ::1
+[2026-07-07 14:14:55] Intento fallido - correo: michelle@correo.com - IP: ::1
+[2026-07-07 14:15:19] Intento fallido - correo: michelle@correo.com - IP: ::1
+[2026-07-07 14:15:29] Intento fallido - correo: michelle@correo.com - IP: ::1

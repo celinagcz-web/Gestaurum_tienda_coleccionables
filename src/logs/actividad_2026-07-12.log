@@ -1,0 +1,40 @@
+[2026-07-12 19:10:09] | Usuario: admin@coleccionables.hn | Acción: Intento fallido de login (Cliente) | Detalles: Usuario no existe | IP: ::1
+[2026-07-12 19:10:21] | Usuario: rosa@correo.com | Acción: Intento fallido de login (Cliente) | Detalles: Contraseña incorrecta | IP: ::1
+[2026-07-12 19:40:23] | Usuario: admin@coleccionables.hn | Acción: Inicio de sesión exitoso | Detalles: Panel administrativo | IP: ::1
+[2026-07-12 19:49:09] | Usuario: Admin | Acción: Generó venta N/A | Detalles:  | IP: ::1
+[2026-07-12 21:11:01] | Usuario: admin@coleccionables.hn | Acción: Intento fallido de login (Cliente) | Detalles: Usuario no existe | IP: ::1
+[2026-07-12 21:35:58] | Usuario: Admin | Acción: Generó venta N/A | Detalles:  | IP: ::1
+[2026-07-12 21:59:51] | Usuario: Admin | Acción: Generó venta N/A | Detalles:  | IP: ::1
+[2026-07-12 22:00:51] | Usuario: Admin | Acción: Generó venta N/A | Detalles:  | IP: ::1
+[2026-07-12 22:50:23] | Usuario: danielaempleado@coleccionables.hn | Acción: Inicio de sesión exitoso | Detalles: Panel administrativo | IP: ::1
+[2026-07-12 22:50:42] | Usuario: Admin | Acción: Generó venta N/A | Detalles:  | IP: ::1
+[2026-07-12 22:51:34] | Usuario: Admin | Acción: Generó venta N/A | Detalles:  | IP: ::1
+[2026-07-12 22:52:41] | Usuario: admin@tienda.com | Acción: Inicio de sesión exitoso | Detalles: Panel administrativo | IP: ::1
+[2026-07-12 23:07:44] | Usuario: admin@tienda.com | Acción: Inicio de sesión exitoso | Detalles: Panel administrativo | IP: ::1
+[2026-07-12 23:08:43] | Usuario: Admin | Acción: Creó categoría sdsds | Detalles:  | IP: ::1
+[2026-07-12 23:09:13] | Usuario: Admin | Acción: Creó artículo sdsd | Detalles:  | IP: ::1
+[2026-07-12 23:09:38] | Usuario: Admin | Acción: Desactivó empleado ID 1 | Detalles:  | IP: ::1
+[2026-07-12 23:10:15] | Usuario: Admin | Acción: Desactivó empleado ID 2 | Detalles:  | IP: ::1
+[2026-07-12 23:10:36] | Usuario: Admin | Acción: Creó categoría Prueba6 | Detalles:  | IP: ::1
+[2026-07-12 23:10:55] | Usuario: Admin | Acción: Creó categoría dd | Detalles:  | IP: ::1
+[2026-07-12 23:18:13] | Usuario: Admin | Acción: Creó empleado test10@correo.com | Detalles:  | IP: ::1
+[2026-07-12 23:18:33] | Usuario: Admin | Acción: Editó empleado ID 6 | Detalles:  | IP: ::1
+[2026-07-12 23:18:48] | Usuario: danielaempleado@coleccionables.hn | Acción: Inicio de sesión exitoso | Detalles: Panel administrativo | IP: ::1
+[2026-07-12 23:18:56] | Usuario: test10@correo.com | Acción: Inicio de sesión exitoso | Detalles: Panel administrativo | IP: ::1
+[2026-07-12 23:23:35] | Usuario: Admin | Acción: Generó venta N/A | Detalles:  | IP: ::1
+[2026-07-12 23:25:41] | Usuario: test10@correo.com | Acción: Intento fallido de login (Empleado) | Detalles: Contraseña incorrecta | IP: ::1
+[2026-07-12 23:25:41] | Usuario: test10@correo.com | Acción: Intento de login fallido | Detalles: Correo o contraseña incorrectos. | IP: ::1
+[2026-07-12 23:25:44] | Usuario: test10@correo.com | Acción: Intento fallido de login (Empleado) | Detalles: Contraseña incorrecta | IP: ::1
+[2026-07-12 23:25:44] | Usuario: test10@correo.com | Acción: Intento de login fallido | Detalles: Correo o contraseña incorrectos. | IP: ::1
+[2026-07-12 23:25:47] | Usuario: test10@correo.com | Acción: Intento fallido de login (Empleado) | Detalles: Contraseña incorrecta | IP: ::1
+[2026-07-12 23:25:47] | Usuario: test10@correo.com | Acción: Intento de login fallido | Detalles: Correo o contraseña incorrectos. | IP: ::1
+[2026-07-12 23:25:49] | Usuario: test10@correo.com | Acción: Intento fallido de login (Empleado) | Detalles: Contraseña incorrecta | IP: ::1
+[2026-07-12 23:25:49] | Usuario: test10@correo.com | Acción: Intento de login fallido | Detalles: Correo o contraseña incorrectos. | IP: ::1
+[2026-07-12 23:25:51] | Usuario: test10@correo.com | Acción: Intento fallido de login (Empleado) | Detalles: Contraseña incorrecta | IP: ::1
+[2026-07-12 23:25:51] | Usuario: test10@correo.com | Acción: Intento de login fallido | Detalles: Correo o contraseña incorrectos. | IP: ::1
+[2026-07-12 23:25:53] | Usuario: test10@correo.com | Acción: Intento de login fallido | Detalles: No tiene privilegios para acceder al recurso! Tu cuenta está inactiva o bloqueada. Contacta al administrador. | IP: ::1
+[2026-07-12 23:26:09] | Usuario: test10@correo.com | Acción: Intento fallido de login (Cliente) | Detalles: Usuario no existe | IP: ::1
+[2026-07-12 23:26:11] | Usuario: test10@correo.com | Acción: Intento fallido de login (Cliente) | Detalles: Usuario no existe | IP: ::1
+[2026-07-12 23:26:17] | Usuario: test10@correo.com | Acción: Intento fallido de login (Cliente) | Detalles: Usuario no existe | IP: ::1
+[2026-07-12 23:26:19] | Usuario: test10@correo.com | Acción: Intento fallido de login (Cliente) | Detalles: Usuario no existe | IP: ::1
+[2026-07-12 23:26:28] | Usuario: admin@tienda.com | Acción: Inicio de sesión exitoso | Detalles: Panel administrativo | IP: ::1

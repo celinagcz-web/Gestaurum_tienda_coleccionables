@@ -1,0 +1,20 @@
+[2026-07-09 20:20:25] | Usuario: admin@coleccionables.hn | Acción: Inicio de sesión exitoso | Detalles: Panel administrativo | IP: ::1
+[2026-07-09 20:20:56] | Usuario: Admin | Acción: Creó empleado mariela@correo.com | Detalles:  | IP: ::1
+[2026-07-09 20:23:06] | Usuario: Admin | Acción: Generó venta N/A | Detalles:  | IP: ::1
+[2026-07-09 22:05:30] | Usuario: alicia@correo.com | Acción: Intento fallido de login (Cliente) | Detalles: Contraseña incorrecta | IP: ::1
+[2026-07-09 22:05:38] | Usuario: alicia@correo.com | Acción: Intento fallido de login (Cliente) | Detalles: Contraseña incorrecta | IP: ::1
+[2026-07-09 22:16:27] | Usuario: danielaempleado@coleccionables.hn | Acción: Inicio de sesión exitoso | Detalles: Panel administrativo | IP: ::1
+[2026-07-09 22:16:51] | Usuario: danielaempleado@coleccionables.hn | Acción: Intento fallido de login (Empleado) | Detalles: Contraseña incorrecta | IP: ::1
+[2026-07-09 22:16:51] | Usuario: danielaempleado@coleccionables.hn | Acción: Intento de login fallido | Detalles: Correo o contraseña incorrectos. | IP: ::1
+[2026-07-09 22:16:55] | Usuario: danielaempleado@coleccionables.hn | Acción: Intento fallido de login (Empleado) | Detalles: Contraseña incorrecta | IP: ::1
+[2026-07-09 22:16:55] | Usuario: danielaempleado@coleccionables.hn | Acción: Intento de login fallido | Detalles: Correo o contraseña incorrectos. | IP: ::1
+[2026-07-09 22:17:04] | Usuario: danielaempleado@coleccionables.hn | Acción: Intento fallido de login (Empleado) | Detalles: Contraseña incorrecta | IP: ::1
+[2026-07-09 22:17:04] | Usuario: danielaempleado@coleccionables.hn | Acción: Intento de login fallido | Detalles: Correo o contraseña incorrectos. | IP: ::1
+[2026-07-09 22:17:07] | Usuario: danielaempleado@coleccionables.hn | Acción: Intento fallido de login (Empleado) | Detalles: Contraseña incorrecta | IP: ::1
+[2026-07-09 22:17:07] | Usuario: danielaempleado@coleccionables.hn | Acción: Intento de login fallido | Detalles: Correo o contraseña incorrectos. | IP: ::1
+[2026-07-09 22:17:15] | Usuario: danielaempleado@coleccionables.hn | Acción: Inicio de sesión exitoso | Detalles: Panel administrativo | IP: ::1
+[2026-07-09 22:23:10] | Usuario: danielaempleado@coleccionables.hn | Acción: Intento fallido de login (Cliente) | Detalles: Usuario no existe | IP: ::1
+[2026-07-09 22:24:27] | Usuario: danielaempleado@coleccionables.hn | Acción: Inicio de sesión exitoso | Detalles: Panel administrativo | IP: ::1
+[2026-07-09 22:25:17] | Usuario: rosa@correo.hn | Acción: Intento fallido de login (Cliente) | Detalles: Usuario no existe | IP: ::1
+[2026-07-09 22:25:55] | Usuario: admin@coleccionables.hn | Acción: Inicio de sesión exitoso | Detalles: Panel administrativo | IP: ::1
+[2026-07-09 22:27:05] | Usuario: rosa@correo.hn | Acción: Intento fallido de login (Cliente) | Detalles: Usuario no existe | IP: ::1

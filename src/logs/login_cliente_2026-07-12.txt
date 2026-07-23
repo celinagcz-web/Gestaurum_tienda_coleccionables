@@ -1,0 +1,7 @@
+[2026-07-12 19:10:09] Intento fallido - correo: admin@coleccionables.hn - IP: ::1
+[2026-07-12 19:10:21] Intento fallido - correo: rosa@correo.com - IP: ::1
+[2026-07-12 21:11:01] Intento fallido - correo: admin@coleccionables.hn - IP: ::1
+[2026-07-12 23:26:09] Intento fallido - correo: test10@correo.com - IP: ::1
+[2026-07-12 23:26:11] Intento fallido - correo: test10@correo.com - IP: ::1
+[2026-07-12 23:26:17] Intento fallido - correo: test10@correo.com - IP: ::1
+[2026-07-12 23:26:19] Intento fallido - correo: test10@correo.com - IP: ::1
